@@ -43,12 +43,14 @@
         {% endif %}
       </p>
     {% elsif post.collection == "publications" %}
+      {% assign date_year = post.date | date: "%Y" %}
+      {% assign publication_year = post.publication_year | default: date_year | escape %}
       <p class="archive__item-meta">
         {% if post.state %}<span>{{ post.state | escape }}</span>{% endif %}
         {% if post.state and post.venue %}<span class="archive__item-meta-separator" aria-hidden="true">&middot;</span>{% endif %}
         {% if post.venue %}<span>{{ post.venue | escape }}</span>{% endif %}
-        {% if post.venue and post.date %}<span class="archive__item-meta-separator" aria-hidden="true">&middot;</span>{% endif %}
-        {% if post.date %}<time datetime="{{ post.date | date: '%Y' }}">{{ post.date | date: "%Y" }}</time>{% endif %}
+        {% if post.venue and publication_year %}<span class="archive__item-meta-separator" aria-hidden="true">&middot;</span>{% endif %}
+        {% if publication_year %}<time datetime="{{ publication_year }}">{{ publication_year }}</time>{% endif %}
       </p>
     {% elsif post.date %}
       <p class="archive__item-date">

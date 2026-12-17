@@ -36,12 +36,14 @@ layout: default
               {% if page.date %}<span><time datetime="{{ page.date | date: '%Y-%m' }}">{{ page.date | date: "%Y" }}</time>{% if page.current %}&nbsp;&ndash;&nbsp;Present{% elsif page.end_date %}&nbsp;&ndash;&nbsp;<time datetime="{{ page.end_date | date: '%Y-%m' }}">{{ page.end_date | date: "%Y" }}</time>{% endif %}</span>{% endif %}
             </p>
           {% elsif page.collection == "publications" %}
+            {% assign date_year = page.date | date: "%Y" %}
+            {% assign publication_year = page.publication_year | default: date_year | escape %}
             <p class="archive__item-meta page__header-meta">
               {% if page.state %}<span>{{ page.state | escape }}</span>{% endif %}
               {% if page.state and page.venue %}<span class="archive__item-meta-separator" aria-hidden="true">&middot;</span>{% endif %}
               {% if page.venue %}<span>{{ page.venue | escape }}</span>{% endif %}
-              {% if page.venue and page.date %}<span class="archive__item-meta-separator" aria-hidden="true">&middot;</span>{% endif %}
-              {% if page.date %}<time datetime="{{ page.date | date: '%Y' }}">{{ page.date | date: "%Y" }}</time>{% endif %}
+              {% if page.venue and publication_year %}<span class="archive__item-meta-separator" aria-hidden="true">&middot;</span>{% endif %}
+              {% if publication_year %}<time datetime="{{ publication_year }}">{{ publication_year }}</time>{% endif %}
             </p>
           {% elsif page.venue and page.date %}
             <p class="archive__item-meta page__header-meta">
